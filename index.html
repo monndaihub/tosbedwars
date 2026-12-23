@@ -11,9 +11,23 @@
 #touch{display:none}#joyB{position:fixed;left:24px;bottom:24px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid #fff}
 #joyK{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.6)}
 #shop{display:none;position:fixed;z-index:10;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,380px);max-height:88vh;overflow:auto;background:rgba(20,20,40,.95);border:2px solid #fc3;border-radius:10px;color:#fff;padding:10px;box-sizing:border-box}
-#shop button{display:flex;justify-content:space-between;width:100%;margin:4px 0;padding:10px;font-size:16px;border:0;border-radius:6px;background:#fc3;cursor:pointer}#shop button:disabled{opacity:.35}</style></head><body>
+#shop button{display:flex;justify-content:space-between;width:100%;margin:4px 0;padding:10px;font-size:16px;border:0;border-radius:6px;background:#fc3;cursor:pointer}#shop button:disabled{opacity:.35}#lp{position:fixed;left:8px;top:56px;max-height:calc(100vh - 200px);display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:6px;z-index:5}
+#lp .tb{position:static!important;width:42px!important;height:42px!important;font-size:10px!important;padding:0;box-sizing:border-box}
+</style></head><body>
 <div id="hud"></div><div id="cross"></div><div id="msg"></div><div id="shop"></div>
-<div id="touch"><div id="joyB"><div id="joyK"></div></div>
+<div id="touch"><div id="lp"><div class="tb" id="bShop" style="left:24px;top:116px;width:52px;height:52px">ショップ</div>
+<div class="tb" id="bCn" style="left:84px;top:236px;width:44px;height:44px;font-size:11px;background:rgba(255,100,0,.4)">大砲</div>
+<div class="tb" id="bT" style="left:24px;top:296px;width:44px;height:44px;font-size:10px;background:rgba(0,180,200,.4)">乗/降</div>
+<div class="tb" id="bCr" style="left:84px;top:296px;width:44px;height:44px;font-size:10px;background:rgba(0,200,100,.4)">巡航</div>
+<div class="tb" id="bV" style="left:84px;top:116px;width:44px;height:44px;font-size:11px">観戦</div>
+<div class="tb" id="bC" style="left:24px;top:236px;width:44px;height:44px;font-size:10px">フリー</div>
+<div class="tb" id="bPv" style="left:24px;top:176px;width:44px;height:44px">◀</div>
+<div class="tb" id="bNx" style="left:84px;top:176px;width:44px;height:44px">▶</div>
+<div class="tb" id="bTr" style="left:84px;top:60px;width:44px;height:44px;font-size:11px;background:rgba(255,255,255,.5)">停戦</div>
+<div class="tb" id="bTd" style="left:144px;top:116px;width:44px;height:44px;font-size:11px">取引</div>
+<div class="tb" id="bCh" style="left:144px;top:60px;width:44px;height:44px;font-size:18px">💬</div>
+<div class="tb" id="bEm" style="left:204px;top:60px;width:44px;height:44px;font-size:20px">😀</div>
+<div class="tb" id="bR" style="left:24px;top:60px;width:44px;height:44px;font-size:11px">R</div></div><div id="joyB"><div id="joyK"></div></div>
 <div class="tb" id="bJ" style="right:24px;bottom:40px">ジャンプ</div>
 <div class="tb" id="bDn" style="right:100px;bottom:30px;width:52px;height:52px">↓</div>
 <div class="tb" id="bA" style="right:100px;bottom:110px;width:76px;height:76px;background:rgba(255,80,80,.4)">壊す/攻撃</div>
@@ -21,19 +35,7 @@
 <div class="tb" id="bG" style="right:100px;bottom:196px;width:56px;height:56px;background:rgba(255,120,0,.45)">手榴弾</div>
 <div class="tb" id="bB" style="right:24px;bottom:210px;background:rgba(255,200,60,.4)">弓</div>
 <div class="tb" id="bS" style="right:24px;top:60px;width:56px;height:56px">ブロック</div>
-<div class="tb" id="bR" style="left:24px;top:60px;width:44px;height:44px;font-size:11px">R</div>
-<div class="tb" id="bTr" style="left:84px;top:60px;width:44px;height:44px;font-size:11px;background:rgba(255,255,255,.5)">停戦</div>
-<div class="tb" id="bTd" style="left:144px;top:116px;width:44px;height:44px;font-size:11px">取引</div>
-<div class="tb" id="bCh" style="left:144px;top:60px;width:44px;height:44px;font-size:18px">💬</div>
-<div class="tb" id="bEm" style="left:204px;top:60px;width:44px;height:44px;font-size:20px">😀</div>
-<div class="tb" id="bShop" style="left:24px;top:116px;width:52px;height:52px">ショップ</div>
-<div class="tb" id="bV" style="left:84px;top:116px;width:44px;height:44px;font-size:11px">観戦</div>
-<div class="tb" id="bPv" style="left:24px;top:176px;width:44px;height:44px">◀</div>
-<div class="tb" id="bNx" style="left:84px;top:176px;width:44px;height:44px">▶</div>
-<div class="tb" id="bC" style="left:24px;top:236px;width:44px;height:44px;font-size:10px">フリー</div>
-<div class="tb" id="bCn" style="left:84px;top:236px;width:44px;height:44px;font-size:11px;background:rgba(255,100,0,.4)">大砲</div>
-<div class="tb" id="bT" style="left:24px;top:296px;width:44px;height:44px;font-size:10px;background:rgba(0,180,200,.4)">乗/降</div>
-<div class="tb" id="bCr" style="left:84px;top:296px;width:44px;height:44px;font-size:10px;background:rgba(0,200,100,.4)">巡航</div></div>
+</div>
 <div id="start"><div id="menu" style="max-width:640px">
 <h1>4チーム ベッドウォーズ オンライン</h1>
 赤・青・黄・緑 × 各5人。人間は最大4人(全員赤チーム)、残りはCPU。<br>
@@ -142,11 +144,12 @@ function updFall(dt){for(let i=FL.length-1;i>=0;i--){const f=FL[i],m=f.m;f.v.y-=
 function decK(k){return[(k&255)-128,(k>>16)-32,((k>>8)&255)-128]}
 const NB6=[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1],[0,1,0],[0,-1,0]];
 function checkCollapse(){const sup=new Set(),q=[];for(const k of prot)if(grid.has(k)){sup.add(k);q.push(k)}
+ grid.forEach((t,k)=>{if(t>=10&&t<14){sup.add(k);q.push(k)}});
  while(q.length){const k=q.pop(),[x,y,z]=decK(k);for(const n of NB6){const nk=K(x+n[0],y+n[1],z+n[2]);if(grid.has(nk)&&!sup.has(nk)){sup.add(nk);q.push(nk)}}}
  let cnt=0,ax=0,ay=0,az=0;grid.forEach((t,k)=>{if(sup.has(k)||pendSet.has(k)||cnt>600)return;cnt++;const[x,y,z]=decK(k);ax+=x;ay+=y;az+=z;pend.push({k,t,d:.3+Math.random()*.7+Math.max(0,y-3)*.015});pendSet.add(k)});if(cnt>=8&&panicCd<=0)panic(ax/cnt,ay/cnt,az/cnt)}
 function updCollapse(dt){panicCd-=dt;collT-=dt;if(collDirty&&collT<=0){collT=.35;collDirty=false;checkCollapse()}
  if(!pend.length)return;const out=[];for(let i=pend.length-1;i>=0;i--){const p=pend[i];p.d-=dt;if(p.d>0)continue;pend.splice(i,1);pendSet.delete(p.k);
-  if(grid.get(p.k)!==p.t)continue;const[x,y,z]=decK(p.k);if(out.length<80)out.push([x,y,z,p.t]);else setB(x,y,z,0)}
+  if(grid.get(p.k)!==p.t||(p.t>=10&&p.t<14))continue;const[x,y,z]=decK(p.k);if(out.length<80)out.push([x,y,z,p.t]);else setB(x,y,z,0)}
  if(out.length){applyCollapse(out);for(const a of out){setB(a[0],a[1],a[2],0);collOut.push(a)}}}
 let chatOpen=false;
 const chatBox=document.createElement('div');chatBox.style.cssText='position:fixed;left:50%;bottom:70px;transform:translateX(-50%);display:none;z-index:15;background:rgba(0,0,0,.78);padding:8px;border-radius:8px;width:min(92vw,440px);box-sizing:border-box;text-align:center';
